@@ -13,7 +13,7 @@ Capture a request, analyse it, review suggested priority/team/owner/next steps, 
 - Request intake with title, description and optional due date.
 - AI-assisted triage through Groq API when configured.
 - Transparent keyword-based fallback when no API key is configured or the API is unavailable.
-- Human review: recommendations are advisory and can be overridden.
+- Human review: recommendations are advisory and are shown for review before the user saves a task.
 - Workflow status tracking: New, In Progress, Blocked and Done.
 - Seeded example requests and attention signals.
 
@@ -42,7 +42,15 @@ Opspilot-AI/
 
 ## Setup and run
 
-### Windows PowerShell
+### 1. Clone the public repository
+```bash
+git clone https://github.com/camcode17/Opspilot-AI.git
+cd Opspilot-AI
+```
+
+### 2. Create and activate a virtual environment
+
+**Windows PowerShell:**
 ```powershell
 py -3.10 -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -52,7 +60,7 @@ Copy-Item .env.example .env
 python app.py
 ```
 
-### macOS / Linux
+**macOS / Linux:**
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
