@@ -1,45 +1,110 @@
-# Opspilot-AI
-AI-powered business operations and workflow automation assistant
-OpsPilot is an AI-powered business operations platform designed to simplify task coordination, automate repetitive workflows and improve operational visibility for small and medium-sized teams.
+# OpsPilot — AI-powered business operations assistant
+
+OpsPilot is a lightweight operations inbox for small teams. It turns plain-language work requests into prioritised, owned and trackable tasks. A human reviews AI recommendations before a task is created.
 
 ## Problem
+Small teams coordinate work through chats, emails and spreadsheets. Requests lose ownership, deadlines become hard to see, and managers manually chase updates.
 
-Businesses often manage operational requests through scattered emails, spreadsheets and manual communication. This makes it difficult to organise incoming requests, identify priorities, assign responsibilities and track task completion.
+## MVP solution
+Capture a request, analyse it, review suggested priority/team/owner/next steps, then track its status from one dashboard.
 
-## Proposed Solution
+## Features
+- Operations dashboard with total, open, critical and blocked counts.
+- Request intake with title, description and optional due date.
+- AI-assisted triage through Groq API when configured.
+- Transparent keyword-based fallback when no API key is configured or the API is unavailable.
+- Human review: recommendations are advisory and can be overridden.
+- Workflow status tracking: New, In Progress, Blocked and Done.
+- Seeded example requests and attention signals.
 
-OpsPilot transforms unstructured business requests into organised, prioritised and trackable workflows using AI-assisted analysis and automation.
+## Tech stack
+- Python 3.10+
+- Flask REST endpoints
+- HTML, CSS and vanilla JavaScript
+- SQLite
+- Optional Groq Chat Completions API (default model: llama-3.3-70b-versatile)
+- pytest
 
-## Planned Features
+## Project structure
+```
+Opspilot-AI/
+├── app.py
+├── requirements.txt
+├── .env.example
+├── .gitignore
+├── README.md
+├── templates/
+│   └── index.html
+└── tests/
+    └── test_app.py
+```
 
-- AI-powered request classification.
+## Setup and run
 
-- Intelligent task prioritisation.
+### Windows PowerShell
+```powershell
+py -3.10 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+Copy-Item .env.example .env
+python app.py
+```
 
-- Suggested task and department assignment.
+### macOS / Linux
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+cp .env.example .env
+python app.py
+```
 
-- Automated workflow generation.
+Open http://127.0.0.1:5000. The app creates and seeds its SQLite database on first run. Groq is optional; leave GROQ_API_KEY blank to use the local rules engine.
 
-- Workflow progress tracking.
+To enable Groq, add your key to the local .env file. Never commit .env or publish API keys.
 
-- Operational bottleneck identification.
+## Tests
+```bash
+pytest -q
+```
 
-- AI-powered business operations assistant.
+## API
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | /api/health | Health and AI mode |
+| GET | /api/dashboard | Tasks and metrics |
+| POST | /api/analyse | Analyse a request without saving |
+| POST | /api/tasks | Create a task |
+| PATCH | /api/tasks/<id> | Update status, priority, owner or department |
+| DELETE | /api/tasks/<id> | Delete a task |
 
-## Technology Stack
+## Architecture
+Browser UI → Flask API → (Groq API if configured, otherwise local rules) → SQLite → Dashboard.
 
-- Frontend: React.js
+## Demo video
+**Video link:** To be added after the required short walkthrough is recorded and uploaded. The demo plan is in DEMO_SCRIPT.md.
 
-- Backend: Python Flask
+## Known limitations
+- Local, single-user MVP; authentication, roles and multi-tenant isolation are not implemented.
+- SQLite is intended for a demo/local MVP, not high-concurrency production use.
+- Fallback triage is keyword-based and is not a substitute for operational judgement.
+- Groq requires internet access and is subject to service availability and account limits.
+- Owner recommendations are team/role suggestions, not directory-backed assignments.
+- No notifications, cloud sync or external business-data integrations.
 
-- AI Integration: Groq API
-
-- Database: SQLite
-
-- Data Analysis: Python
+## References and AI tools
+- Groq API: https://console.groq.com/docs/quickstart
+- Flask: https://flask.palletsprojects.com/
+- SQLite: https://www.sqlite.org/docs.html
+- Python: https://docs.python.org/3/
+- pytest: https://docs.pytest.org/
+- ChatGPT was used for AI-assisted development and documentation; the author should review and understand the submitted implementation.
+- No external datasets or pretrained model files are bundled.
 
 ## Inspiration
+The concept is a focused operations-request workflow inspired by the workflow automation category represented by Workflow86 (https://www.ycombinator.com/companies/workflow86). OpsPilot is an independent MVP and does not claim to reproduce Workflow86's product.
 
-Inspired by Workflow86, a Y Combinator-backed workflow automation platform.
-
-OpsPilot aims to provide a simplified and accessible implementation with additional AI-powered request analysis and operational intelligence.
+## Deployment
+Not deployed in this MVP. Run locally using the instructions above.
