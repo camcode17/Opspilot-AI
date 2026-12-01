@@ -104,7 +104,7 @@ def create_task():
     dept=p.get("department") if p.get("department") in DEPARTMENTS else suggestion["department"]
     now=datetime.now(timezone.utc).isoformat(timespec="seconds")
     with db() as con:
-        cur=con.execute("INSERT INTO tasks(title,description,department,owner,priority,status,due_date,workflow,summary,created_at,updated_at) VALUES(?,?,?,?,?,'New',?,?,?,?,?,?)",
+        cur=con.execute("INSERT INTO tasks(title,description,department,owner,priority,status,due_date,workflow,summary,created_at,updated_at) VALUES(?,?,?,?,?,'New',?,?,?,?,?)",
           (title[:120],desc[:2000],dept,str(p.get("owner") or suggestion["owner"])[:80],priority,due,json.dumps(p.get("workflow") or suggestion["workflow"]),suggestion["summary"],now,now))
         row=con.execute("SELECT * FROM tasks WHERE id=?",(cur.lastrowid,)).fetchone()
     return jsonify(task=as_task(row),analysis=suggestion),201
