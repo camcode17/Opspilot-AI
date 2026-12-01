@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# OpsPilot local files
+.env
+.venv/
+venv/
+opspilot.db
