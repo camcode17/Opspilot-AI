@@ -28,15 +28,16 @@ Capture a request, analyse it, review suggested priority/team/owner/next steps, 
 ## Project structure
 ```
 Opspilot-AI/
-├── app.py
-├── requirements.txt
-├── .env.example
+├── app.py                 # Flask API, triage logic and SQLite persistence
+├── requirements.txt       # Python dependencies
+├── .env.example           # Optional Groq configuration template
 ├── .gitignore
 ├── README.md
+├── DEMO_SCRIPT.md         # Short walkthrough for the demo recording
 ├── templates/
-│   └── index.html
+│   └── index.html         # Responsive UI, styling and browser interactions
 └── tests/
-    └── test_app.py
+    └── test_app.py        # API and workflow tests
 ```
 
 ## Setup and run
