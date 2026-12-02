@@ -93,7 +93,7 @@ pytest -q
 Browser UI → Flask API → (Groq API if configured, otherwise local rules) → SQLite → Dashboard.
 
 ## Demo video
-**Video link:** To be added after the required short walkthrough is recorded and uploaded. The demo plan is in DEMO_SCRIPT.md.
+**Video link:** (https://youtu.be/iY71G1yPiQM)
 
 ## Known limitations
 - Local, single-user MVP; authentication, roles and multi-tenant isolation are not implemented.
