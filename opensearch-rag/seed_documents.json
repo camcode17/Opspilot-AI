@@ -1,0 +1,26 @@
+[
+  {
+    "id": "ops-001",
+    "title": "Request prioritization policy",
+    "source": "operations-handbook",
+    "text": "Critical priority is appropriate for service outages, active security incidents, urgent customer-impacting failures, or work that must be addressed immediately. High priority is appropriate when a firm deadline is near, a backlog is growing, or several employees are blocked. Medium priority is normal planned work. Low priority is useful for optional improvements with no immediate deadline."
+  },
+  {
+    "id": "ops-002",
+    "title": "IT access request workflow",
+    "source": "it-runbook",
+    "text": "For a new employee who needs a laptop or system access, the manager should submit the employee name, start date, required applications, and approval. IT verifies the request, checks available equipment, creates approved accounts, tests access, and records completion. Passwords must never be shared in plain text."
+  },
+  {
+    "id": "ops-003",
+    "title": "Handling blocked tasks",
+    "source": "team-playbook",
+    "text": "When a task is blocked, the owner should update its status to Blocked, describe the dependency, identify the person or team needed to resolve it, and provide an expected follow-up date. The team lead reviews unresolved blockers during the daily operations check-in."
+  },
+  {
+    "id": "ops-004",
+    "title": "Customer refund escalation",
+    "source": "support-policy",
+    "text": "Refund requests that exceed the published response target should be reviewed by the customer support lead. If a policy decision or finance approval is required, the request should be routed to the relevant team. The customer should receive an acknowledgement and a realistic update timeframe."
+  }
+]
