@@ -1,0 +1,19 @@
+services:
+  opensearch:
+    image: opensearchproject/opensearch:2.17.1
+    container_name: opspilot-opensearch
+    environment:
+      - discovery.type=single-node
+      - DISABLE_SECURITY_PLUGIN=true
+      - OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m
+    ports:
+      - "9200:9200"
+      - "9600:9600"
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    volumes:
+      - opensearch-data:/usr/share/opensearch/data
+volumes:
+  opensearch-data:
