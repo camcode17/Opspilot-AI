@@ -117,3 +117,6 @@ The concept is a focused operations-request workflow inspired by the workflow au
 
 ## Deployment
 Not deployed in this MVP. Run locally using the instructions above.
+## CloudCosmos Assignment: OpenSearch + Local Ollama RAG Chatbot
+
+A separate implementation of the take-home assignment is available in [`opensearch-rag/`](opensearch-rag/README.md). It uses FastAPI, OpenSearch vector search, and locally running Ollama models for embeddings (`nomic-embed-text`) and generation (`llama3.2:3b`). See that folder's README for setup and run instructions. The original OpsPilot Flask application remains unchanged.
